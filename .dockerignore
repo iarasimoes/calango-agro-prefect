@@ -1,0 +1,12 @@
+.git
+.env*
+.venv
+__pycache__
+data
+carteira.csv
+*.pdf
+.prefect/
+*.log
+*.key
+*.pem
+secrets/

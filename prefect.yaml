@@ -1,0 +1,23 @@
+name: calango-agro
+prefect-version: 3.7.6
+build: null
+push: null
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: /opt/calango
+deployments:
+  - name: diaria
+    entrypoint: flows/coleta.py:coleta
+    schedules:
+      - cron: '0 6 * * *'
+        timezone: America/Sao_Paulo
+        active: true
+    work_pool:
+      name: calango-pool
+      work_queue_name: default
+  - name: apos-coleta
+    entrypoint: flows/indenizacao.py:indenizacao
+    schedules: []
+    work_pool:
+      name: calango-pool
+      work_queue_name: default
